@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct student {
+    string name;
+    int age;
+    char grade;
+};
+
+int main() {
+    int numstudents;
+    
+    // Masukkan bilangan pengguna
+    cout << "Enter the number of students: ";
+    cin >> numstudents;
+    
+    // Create array untuk structure Student untuk simpan data
+    student students[numstudents];
+    
+    // Dapatkan input maklumat pelajar dari pengguna
+    for (int i = 0; i < numstudents; i++) {
+        cout << "\nEnter details for student " << (i + 1) << ":\n";
+        
+        cout << "Enter student's name: ";
+        getline(cin, students[i].name);
+        
+        cout << "Enter student's age: ";
+        cin >> students[i].age;
+        
+        cout << "Enter student's grade (A, B, C, D, or F): ";
+        cin >> students[i].grade;
+    }
+    
+    // Display all students
+    cout << "\nStudent Details\n";
+    for (int i = 0; i < numstudents; i++) {
+        cout << "\nStudent " << (i + 1) << ":\n";
+        cout << "Name: " << students[i].name << endl;
+        cout << "Age: " << students[i].age << endl;
+        cout << "Grade: " << students[i].grade << endl;
+    }
+    
+    return 0;
+}
